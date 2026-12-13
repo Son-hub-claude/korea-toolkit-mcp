@@ -1,0 +1,78 @@
+# Korea Toolkit — Korean data & language tools for AI agents
+
+Pay-per-call API and remote MCP server for things agents get wrong about Korea: **Korean addresses and names in English, public holidays and business days, government grants and benefits, public-sector jobs, housing subscriptions, procurement tenders, real-estate prices and business registration checks.**
+
+- **No signup, no API key.** Pay per call in USDC on Base with [x402](https://x402.org). Unpaid requests get HTTP `402` with the price and a sample response.
+- **Failed calls are free.** Errors (400/503) are never settled.
+- **HTTP:** `https://api.koreaapi.dev` · **MCP (Streamable HTTP):** `https://api.koreaapi.dev/mcp` (20 tools, listing is free)
+- **Docs for agents:** [`/llms.txt`](https://api.koreaapi.dev/llms.txt) · [`/openapi.json`](https://api.koreaapi.dev/openapi.json)
+- **Free sample, no payment:** [`koreaapi.dev/today.json`](https://koreaapi.dev/today.json) — today's Korean public deadlines
+
+## Quick start
+
+```bash
+# 1) See what a call costs and returns (HTTP 402, no payment needed)
+curl "https://api.koreaapi.dev/v1/romanize?type=address&text=서울특별시 강남구 테헤란로 152"
+```
+
+```js
+// 2) Pay automatically (npm i @x402/fetch @x402/evm viem)
+import { wrapFetchWithPaymentFromConfig } from '@x402/fetch';
+import { ExactEvmScheme } from '@x402/evm';
+import { privateKeyToAccount } from 'viem/accounts';
+
+const pay = wrapFetchWithPaymentFromConfig(fetch, {
+  schemes: [{ network: 'eip155:8453', client: new ExactEvmScheme(privateKeyToAccount(process.env.PRIVATE_KEY)) }]
+});
+const res = await pay('https://api.koreaapi.dev/v1/romanize?type=address&text=' + encodeURIComponent('서울특별시 강남구 테헤란로 152'));
+console.log(await res.json()); // { english: '152 Teheran-ro, Gangnam-gu, Seoul', ... }
+```
+
+Full runnable examples: [`examples/fetch.mjs`](examples/fetch.mjs) (HTTP), [`examples/mcp.mjs`](examples/mcp.mjs) (MCP client with auto-payment), [`examples/curl.sh`](examples/curl.sh).
+
+## MCP
+
+Endpoint: `https://api.koreaapi.dev/mcp` (stateless Streamable HTTP). `tools/list` is free; each `tools/call` is paid with x402 inside the MCP request `_meta` (the [`@x402/mcp`](https://www.npmjs.com/package/@x402/mcp) scheme). Use an x402-aware MCP client such as `createx402MCPClient` — see [`examples/mcp.mjs`](examples/mcp.mjs). Plain MCP clients can list tools and will receive a payment-required error on call.
+
+Tools: `krw_amount_to_korean`, `validate_korean_business_number`, `korean_particle`, `hangul_decompose`, `korean_romanize_address_name`, `korean_public_holidays`, `korean_business_day_check`, `korean_business_days_add`, `korean_business_days_count`, `korean_startup_grants_search`, `korean_business_status_check`, `korean_apartment_transaction_prices`, `korea_restaurants_for_visitors`, `korea_restaurant_details`, `korean_company_lookup`, `korean_government_benefits_search`, `korean_public_jobs_search`, `korean_housing_subscription_schedule`, `korean_qualification_exam_schedule`, `korean_public_procurement_bids`
+
+## Endpoints and prices (USD per call)
+
+| Endpoint | Price | What it does |
+|---|---|---|
+| `GET /v1/amount` | $0.001 | KRW amount in Korean words for contracts/invoices (3500000 → 삼백오십만원, 일금…정, Hanja form) |
+| `GET /v1/bizno` | $0.001 | Offline checksum for a Korean business registration number (사업자등록번호) |
+| `GET /v1/josa` | $0.001 | Correct Korean particle after a word (서울 + 으로/로 → 서울로) |
+| `GET /v1/hangul` | $0.001 | Split Hangul into jamo / initial consonants (대한민국 → ㄷㅎㅁㄱ) |
+| `GET /v1/romanize` | $0.001 | Korean address → English address order, Korean name → passport-style English, Revised Romanization with sound changes |
+| `GET /v1/holidays` | $0.01 | South Korean public holidays for a year (설날, 추석, substitute and temporary holidays) |
+| `GET /v1/businessday` | $0.01 | Is a date a working day in South Korea? |
+| `GET /v1/businessdays/add` | $0.01 | Date N Korean business days after a date (deadlines, T+N settlement, shipping) |
+| `GET /v1/businessdays/count` | $0.01 | Number of Korean working days between two dates |
+| `GET /v1/grants` | $0.02 | Open Korean government startup programs (K-Startup): funding, accelerators, vouchers, deadlines |
+| `GET /v1/bizstatus` | $0.01 | Live NTS status of a Korean business: active, suspended or closed |
+| `GET /v1/realestate/apt` | $0.02 | Official MOLIT apartment sale/rent transactions by district and month, with medians |
+| `GET /v1/tour/restaurants` | $0.01 | Restaurants in Korea for visitors, in English, by city/district/coordinates/cuisine |
+| `GET /v1/tour/restaurant` | $0.01 | Details of one restaurant: hours, closed days, menu |
+| `GET /v1/company` | $0.02 | Korean company (법인) by name: registration numbers, address, industry, listing, live tax status |
+| `GET /v1/benefits` | $0.01 | Korean government benefits/subsidies search (10k+ programs) by audience, field, region |
+| `GET /v1/jobs` | $0.01 | Korean public-sector job postings and deadlines (civil service, public institutions) |
+| `GET /v1/apply` | $0.01 | Korean new-apartment subscription (청약) schedules, including leftover units |
+| `GET /v1/exams` | $0.01 | Korean national qualification exam schedules (Q-Net) |
+| `GET /v1/bids` | $0.02 | Open Korean government tenders (나라장터/KONEPS): goods, construction, services |
+
+Prices and parameters are always current in [`/openapi.json`](https://api.koreaapi.dev/openapi.json).
+
+## Data sources
+
+Korean public data via the Public Data Portal (data.go.kr): MOLIT, Ministry of the Interior and Safety, Korea Startup Agency (K-Startup), Public Procurement Service, National Tax Service, Financial Services Commission, HRDK, Korea Tourism Organization and others. Romanization follows the Revised Romanization of Korean (2000). Results are informational; confirm with the official source before acting.
+
+## Human site
+
+The same data powers [요모집 koreaapi.dev](https://koreaapi.dev), a free Korean site for grants, jobs, housing, real-estate prices and an English address converter ([/eng](https://koreaapi.dev/eng)).
+
+## Contact
+
+contact@koreaapi.dev · [koreaapi.dev/contact](https://koreaapi.dev/contact)
+
+This repository holds documentation and client examples only (MIT). The API itself is a hosted service.
