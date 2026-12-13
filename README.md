@@ -4,6 +4,7 @@ Pay-per-call API and remote MCP server for things agents get wrong about Korea: 
 
 - **No signup, no API key.** Pay per call in USDC on Base with [x402](https://x402.org). Unpaid requests get HTTP `402` with the price and a sample response.
 - **Failed calls are free.** Errors (400/503) are never settled.
+- **Free trial, no wallet:** add `?trial=1` (or header `X-Free-Trial: 1`) to any endpoint for up to 5 free calls per day. MCP tool calls without payment are also free up to 5 per day.
 - **HTTP:** `https://api.koreaapi.dev` · **MCP (Streamable HTTP):** `https://api.koreaapi.dev/mcp` (20 tools, listing is free)
 - **Docs for agents:** [`/llms.txt`](https://api.koreaapi.dev/llms.txt) · [`/openapi.json`](https://api.koreaapi.dev/openapi.json)
 - **Free sample, no payment:** [`koreaapi.dev/today.json`](https://koreaapi.dev/today.json) — today's Korean public deadlines
@@ -11,8 +12,11 @@ Pay-per-call API and remote MCP server for things agents get wrong about Korea: 
 ## Quick start
 
 ```bash
-# 1) See what a call costs and returns (HTTP 402, no payment needed)
-curl "https://api.koreaapi.dev/v1/romanize?type=address&text=서울특별시 강남구 테헤란로 152"
+# 1) Try it free (5 calls/day, no wallet)
+curl "https://api.koreaapi.dev/v1/romanize?type=address&trial=1&text=서울특별시 강남구 테헤란로 152"
+# → {"english":"152 Teheran-ro, Gangnam-gu, Seoul", "fields":{"address_line1":"152 Teheran-ro","city":"Seoul",...}}
+
+# Without ?trial=1 you get HTTP 402 with the price and a sample response
 ```
 
 ```js
@@ -44,7 +48,7 @@ Tools: `krw_amount_to_korean`, `validate_korean_business_number`, `korean_partic
 | `GET /v1/bizno` | $0.001 | Offline checksum for a Korean business registration number (사업자등록번호) |
 | `GET /v1/josa` | $0.001 | Correct Korean particle after a word (서울 + 으로/로 → 서울로) |
 | `GET /v1/hangul` | $0.001 | Split Hangul into jamo / initial consonants (대한민국 → ㄷㅎㅁㄱ) |
-| `GET /v1/romanize` | $0.001 | Korean address → English address order, Korean name → passport-style English, Revised Romanization with sound changes |
+| `GET /v1/romanize` | $0.001 | Korean address → English address (one line + form fields: line 1/2, city, province), Korean name → passport-style English, Revised Romanization with sound changes |
 | `GET /v1/holidays` | $0.01 | South Korean public holidays for a year (설날, 추석, substitute and temporary holidays) |
 | `GET /v1/businessday` | $0.01 | Is a date a working day in South Korea? |
 | `GET /v1/businessdays/add` | $0.01 | Date N Korean business days after a date (deadlines, T+N settlement, shipping) |
