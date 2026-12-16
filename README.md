@@ -5,7 +5,7 @@ Pay-per-call API and remote MCP server for things agents get wrong about Korea: 
 - **No signup, no API key.** Pay per call in USDC on Base with [x402](https://x402.org). Unpaid requests get HTTP `402` with the price and a sample response.
 - **Failed calls are free.** Errors (400/503) are never settled.
 - **Free trial, no wallet:** add `?trial=1` (or header `X-Free-Trial: 1`) to any endpoint for up to 5 free calls per day. MCP tool calls without payment are also free up to 5 per day.
-- **HTTP:** `https://api.koreaapi.dev` · **MCP (Streamable HTTP):** `https://api.koreaapi.dev/mcp` (20 tools, listing is free)
+- **HTTP:** `https://api.koreaapi.dev` · **MCP (Streamable HTTP):** `https://api.koreaapi.dev/mcp` (26 tools, listing is free)
 - **Docs for agents:** [`/llms.txt`](https://api.koreaapi.dev/llms.txt) · [`/openapi.json`](https://api.koreaapi.dev/openapi.json)
 - **Free sample, no payment:** [`koreaapi.dev/today.json`](https://koreaapi.dev/today.json) — today's Korean public deadlines
 
@@ -38,7 +38,7 @@ Full runnable examples: [`examples/fetch.mjs`](examples/fetch.mjs) (HTTP), [`exa
 
 Endpoint: `https://api.koreaapi.dev/mcp` (stateless Streamable HTTP). `tools/list` is free; each `tools/call` is paid with x402 inside the MCP request `_meta` (the [`@x402/mcp`](https://www.npmjs.com/package/@x402/mcp) scheme). Use an x402-aware MCP client such as `createx402MCPClient` — see [`examples/mcp.mjs`](examples/mcp.mjs). Plain MCP clients can list tools and will receive a payment-required error on call.
 
-Tools: `krw_amount_to_korean`, `validate_korean_business_number`, `korean_particle`, `hangul_decompose`, `korean_romanize_address_name`, `korean_phone_number_check`, `korean_vat_calculator`, `korean_age_calculator`, `korean_character_count`, `korean_numbers_to_speech`, `korean_public_holidays`, `korean_business_day_check`, `korean_business_days_add`, `korean_business_days_count`, `korean_startup_grants_search`, `korean_business_status_check`, `korean_apartment_transaction_prices`, `korea_restaurants_for_visitors`, `korea_restaurant_details`, `korean_company_lookup`, `korean_government_benefits_search`, `korean_public_jobs_search`, `korean_housing_subscription_schedule`, `korean_qualification_exam_schedule`, `korean_public_procurement_bids`
+Tools: `krw_amount_to_korean`, `validate_korean_business_number`, `korean_particle`, `hangul_decompose`, `korean_romanize_address_name`, `korean_phone_number_check`, `korean_vat_calculator`, `korean_age_calculator`, `korean_character_count`, `korean_numbers_to_speech`, `korea_stock_market_prices`, `korean_public_holidays`, `korean_business_day_check`, `korean_business_days_add`, `korean_business_days_count`, `korean_startup_grants_search`, `korean_business_status_check`, `korean_apartment_transaction_prices`, `korea_restaurants_for_visitors`, `korea_restaurant_details`, `korean_company_lookup`, `korean_government_benefits_search`, `korean_public_jobs_search`, `korean_housing_subscription_schedule`, `korean_qualification_exam_schedule`, `korean_public_procurement_bids`
 
 ## Endpoints and prices (USD per call)
 
@@ -54,6 +54,7 @@ Tools: `krw_amount_to_korean`, `validate_korean_business_number`, `korean_partic
 | `GET /v1/age` | $0.001 | Korean age from a birth date: 만 나이 (legal), 연 나이 (military, alcohol/tobacco), 세는 나이, zodiac 띠, next birthday |
 | `GET /v1/charcount` | $0.001 | Exact Korean character count (with/without spaces), UTF-8/EUC-KR/NEIS bytes, words, sentences; checks a limit like 자기소개서 1000자 and returns text trimmed to fit at a sentence end |
 | `GET /v1/readout` | $0.001 | Korean text → how it is read aloud, for TTS: 3개 → 세 개, 14:30 → 열네 시 삼십 분, 20살 → 스무 살, 6월 → 유월, phone numbers, dates, units, AI → 에이아이 |
+| `GET /v1/stocks/kr` | $0.005 | South Korean stock market: KOSPI, KOSDAQ, KOSPI 200, KRX 300 closes; or one stock by Korean name, 6-digit code or English name (Samsung, SK Hynix): OHLC, volume, market cap, ISIN, daily history. Official FSC end-of-day data (T+1) |
 | `GET /v1/holidays` | $0.01 | South Korean public holidays for a year (설날, 추석, substitute and temporary holidays) |
 | `GET /v1/businessday` | $0.01 | Is a date a working day in South Korea? |
 | `GET /v1/businessdays/add` | $0.01 | Date N Korean business days after a date (deadlines, T+N settlement, shipping) |
