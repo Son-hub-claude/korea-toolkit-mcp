@@ -38,7 +38,7 @@ Full runnable examples: [`examples/fetch.mjs`](examples/fetch.mjs) (HTTP), [`exa
 
 Endpoint: `https://api.koreaapi.dev/mcp` (stateless Streamable HTTP). `tools/list` is free; each `tools/call` is paid with x402 inside the MCP request `_meta` (the [`@x402/mcp`](https://www.npmjs.com/package/@x402/mcp) scheme). Use an x402-aware MCP client such as `createx402MCPClient` — see [`examples/mcp.mjs`](examples/mcp.mjs). Plain MCP clients can list tools and will receive a payment-required error on call.
 
-Tools: `krw_amount_to_korean`, `validate_korean_business_number`, `korean_particle`, `hangul_decompose`, `korean_romanize_address_name`, `korean_public_holidays`, `korean_business_day_check`, `korean_business_days_add`, `korean_business_days_count`, `korean_startup_grants_search`, `korean_business_status_check`, `korean_apartment_transaction_prices`, `korea_restaurants_for_visitors`, `korea_restaurant_details`, `korean_company_lookup`, `korean_government_benefits_search`, `korean_public_jobs_search`, `korean_housing_subscription_schedule`, `korean_qualification_exam_schedule`, `korean_public_procurement_bids`
+Tools: `krw_amount_to_korean`, `validate_korean_business_number`, `korean_particle`, `hangul_decompose`, `korean_romanize_address_name`, `korean_phone_number_check`, `korean_vat_calculator`, `korean_age_calculator`, `korean_public_holidays`, `korean_business_day_check`, `korean_business_days_add`, `korean_business_days_count`, `korean_startup_grants_search`, `korean_business_status_check`, `korean_apartment_transaction_prices`, `korea_restaurants_for_visitors`, `korea_restaurant_details`, `korean_company_lookup`, `korean_government_benefits_search`, `korean_public_jobs_search`, `korean_housing_subscription_schedule`, `korean_qualification_exam_schedule`, `korean_public_procurement_bids`
 
 ## Endpoints and prices (USD per call)
 
@@ -49,6 +49,9 @@ Tools: `krw_amount_to_korean`, `validate_korean_business_number`, `korean_partic
 | `GET /v1/josa` | $0.001 | Correct Korean particle after a word (서울 + 으로/로 → 서울로) |
 | `GET /v1/hangul` | $0.001 | Split Hangul into jamo / initial consonants (대한민국 → ㄷㅎㅁㄱ) |
 | `GET /v1/romanize` | $0.001 | Korean address → English address (one line + form fields: line 1/2, city, province), Korean name → passport-style English, Revised Romanization with sound changes |
+| `GET /v1/phone` | $0.001 | Korean phone number check: valid, type (mobile, landline + region, 070, 050X, 080, 15XX), 010-1234-5678 format, E.164 (+82...), SMS-capable |
+| `GET /v1/vat` | $0.001 | Korean 10% VAT: split a total into 공급가액/세액 or add VAT to a supply value, won rounding, total in contract-style Korean words |
+| `GET /v1/age` | $0.001 | Korean age from a birth date: 만 나이 (legal), 연 나이 (military, alcohol/tobacco), 세는 나이, zodiac 띠, next birthday |
 | `GET /v1/holidays` | $0.01 | South Korean public holidays for a year (설날, 추석, substitute and temporary holidays) |
 | `GET /v1/businessday` | $0.01 | Is a date a working day in South Korea? |
 | `GET /v1/businessdays/add` | $0.01 | Date N Korean business days after a date (deadlines, T+N settlement, shipping) |
