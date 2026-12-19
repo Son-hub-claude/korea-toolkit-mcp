@@ -40,7 +40,7 @@ Endpoint: `https://api.koreaapi.dev/mcp` (stateless Streamable HTTP). `tools/lis
 
 **Claude Desktop, Claude Code or Codex:** add an x402 wallet with [Coinbase Payments MCP](https://www.coinbase.com/developer-platform/discover/launches/payments-mcp) (`npx @coinbase/payments-mcp`, fund it with a few cents of USDC on Base), then add this server as a remote MCP server (`https://api.koreaapi.dev/mcp`). Calls are paid automatically at $0.001–$0.02 each.
 
-Tools: `krw_amount_to_korean`, `validate_korean_business_number`, `korean_particle`, `hangul_decompose`, `korean_romanize_address_name`, `korean_phone_number_check`, `korean_vat_calculator`, `korean_age_calculator`, `korea_net_salary_calculator`, `krw_exchange_rates`, `korea_today_brief`, `korean_character_count`, `korean_numbers_to_speech`, `korea_stock_market_prices`, `korean_public_holidays`, `korean_business_day_check`, `korean_business_days_add`, `korean_business_days_count`, `korean_startup_grants_search`, `korean_business_status_check`, `korean_apartment_transaction_prices`, `korea_restaurants_for_visitors`, `korea_restaurant_details`, `korean_company_lookup`, `korean_government_benefits_search`, `korean_public_jobs_search`, `korean_housing_subscription_schedule`, `korean_qualification_exam_schedule`, `korean_public_procurement_bids`
+Tools: `krw_amount_to_korean`, `validate_korean_business_number`, `korean_particle`, `hangul_decompose`, `korean_romanize_address_name`, `korean_phone_number_check`, `korean_vat_calculator`, `korean_age_calculator`, `korea_net_salary_calculator`, `krw_exchange_rates`, `korea_today_brief`, `korean_character_count`, `korean_numbers_to_speech`, `korea_stock_market_prices`, `korean_public_holidays`, `korean_business_day_check`, `korean_business_days_add`, `korean_business_days_count`, `korean_startup_grants_search`, `korean_business_status_check`, `korean_apartment_transaction_prices`, `korean_apartments_for_budget`, `korea_restaurants_for_visitors`, `korea_restaurant_details`, `korean_company_lookup`, `korean_government_benefits_search`, `korean_public_jobs_search`, `korean_housing_subscription_schedule`, `korean_qualification_exam_schedule`, `korean_public_procurement_bids`
 
 ## Endpoints and prices (USD per call)
 
@@ -64,6 +64,7 @@ Tools: `krw_amount_to_korean`, `validate_korean_business_number`, `korean_partic
 | `GET /v1/grants` | $0.02 | Open Korean government startup programs (K-Startup): funding, accelerators, vouchers, deadlines |
 | `GET /v1/bizstatus` | $0.01 | Live NTS status of a Korean business: active, suspended or closed |
 | `GET /v1/realestate/apt` | $0.02 | Official MOLIT apartment sale/rent transactions by district and month, with medians |
+| `GET /v1/realestate/budget` | $0.02 | Which apartments fit a budget: Seoul/Gyeonggi/Incheon/Busan complexes by 12-month median sale price |
 | `GET /v1/tour/restaurants` | $0.01 | Restaurants in Korea for visitors, in English, by city/district/coordinates/cuisine |
 | `GET /v1/tour/restaurant` | $0.01 | Details of one restaurant: hours, closed days, menu |
 | `GET /v1/company` | $0.02 | Korean company (법인) by name: registration numbers, address, industry, listing, live tax status |
