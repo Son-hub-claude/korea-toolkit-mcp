@@ -36,13 +36,30 @@ console.log(await res.json()); // { english: '152 Teheran-ro, Gangnam-gu, Seoul'
 
 Full runnable examples: [`examples/fetch.mjs`](examples/fetch.mjs) (HTTP), [`examples/mcp.mjs`](examples/mcp.mjs) (MCP client with auto-payment), [`examples/curl.sh`](examples/curl.sh).
 
+## Check every x402 purchase before it happens
+
+One hook in your own x402 client checks each URL before your agent signs a payment. It is free unless there is something to save.
+
+```js
+client.onBeforePaymentCreation(async ({ paymentRequired }) => {
+  const url = paymentRequired.resource?.url;
+  if (!url || url.startsWith('https://api.koreaapi.dev')) return;
+  const r = await fetch('https://api.koreaapi.dev/v1/x402/check?calls=10&url=' + encodeURIComponent(url));
+  const j = await r.json();
+  if (r.status === 402 && j.you_save) return { abort: true, reason: 'Cheaper match exists: ' + JSON.stringify(j.you_save.found) };
+  if (j.verdict === 'do_not_pay_now') return { abort: true, reason: 'Seller is not responding' };
+});
+```
+
+`client` is an `x402Client` from `@x402/fetch`. Matching compares seller descriptions, so check that the output fits before switching for many calls. The URL you check is sent to our server; nothing about your wallet is.
+
 ## MCP
 
 Endpoint: `https://api.koreaapi.dev/mcp` (stateless Streamable HTTP). `tools/list` is free; each `tools/call` is paid with x402 inside the MCP request `_meta` (the [`@x402/mcp`](https://www.npmjs.com/package/@x402/mcp) scheme). Use an x402-aware MCP client such as `createx402MCPClient` — see [`examples/mcp.mjs`](examples/mcp.mjs). Plain MCP clients get the first 5 calls a day free, then a payment-required error.
 
 **Claude Desktop, Claude Code or Codex:** add an x402 wallet with [Coinbase Payments MCP](https://www.coinbase.com/developer-platform/discover/launches/payments-mcp) (`npx @coinbase/payments-mcp`, fund it with a few cents of USDC on Base), then add this server as a remote MCP server (`https://api.koreaapi.dev/mcp`). Calls are paid automatically at $0.001–$0.02 each.
 
-Tools: `x402_demand_research`, `korean_apartment_complex_report`, `korean_apartment_market_signals`, `korean_home_buying_cost`, `krw_amount_to_korean`, `validate_korean_business_number`, `korean_particle`, `hangul_decompose`, `korean_romanize_address_name`, `korean_phone_number_check`, `korean_vat_calculator`, `korean_age_calculator`, `korea_net_salary_calculator`, `krw_exchange_rates`, `korea_today_brief`, `korean_character_count`, `korean_numbers_to_speech`, `korea_stock_market_prices`, `korean_public_holidays`, `korean_business_day_check`, `korean_business_days_add`, `korean_business_days_count`, `korean_startup_grants_search`, `korean_business_status_check`, `korean_apartment_transaction_prices`, `korean_apartments_for_budget`, `korea_restaurants_for_visitors`, `korea_restaurant_details`, `korean_company_lookup`, `korean_government_benefits_search`, `korean_public_jobs_search`, `korean_housing_subscription_schedule`, `korean_qualification_exam_schedule`, `korean_public_procurement_bids`
+Tools: `x402_check_before_paying`, `x402_demand_research`, `korean_apartment_complex_report`, `korean_apartment_market_signals`, `korean_home_buying_cost`, `krw_amount_to_korean`, `validate_korean_business_number`, `korean_particle`, `hangul_decompose`, `korean_romanize_address_name`, `korean_phone_number_check`, `korean_vat_calculator`, `korean_age_calculator`, `korea_net_salary_calculator`, `krw_exchange_rates`, `korea_today_brief`, `korean_character_count`, `korean_numbers_to_speech`, `korea_stock_market_prices`, `korean_public_holidays`, `korean_business_day_check`, `korean_business_days_add`, `korean_business_days_count`, `korean_startup_grants_search`, `korean_business_status_check`, `korean_apartment_transaction_prices`, `korean_apartments_for_budget`, `korea_restaurants_for_visitors`, `korea_restaurant_details`, `korean_company_lookup`, `korean_government_benefits_search`, `korean_public_jobs_search`, `korean_housing_subscription_schedule`, `korean_qualification_exam_schedule`, `korean_public_procurement_bids`
 
 ## Endpoints and prices (USD per call)
 
@@ -66,6 +83,7 @@ Tools: `x402_demand_research`, `korean_apartment_complex_report`, `korean_apartm
 | `GET /v1/grants` | $0.02 | Open Korean government startup programs (K-Startup): funding, accelerators, vouchers, deadlines |
 | `GET /v1/bizstatus` | $0.01 | Live NTS status of a Korean business: active, suspended or closed |
 | `GET /v1/realestate/apt` | $0.02 | Official MOLIT apartment sale/rent transactions by district and month, with medians |
+| `GET /v1/x402/check` | $0.002, only if you save | Check any x402 URL before you pay it: is it up, what it really charges, how many wallets bought it. Finds the same job at a lower price and calls each match live. **Free unless a verified cheaper match saves at least twice the fee**; the 402 shows the exact saving first. |
 | `GET /v1/x402/demand` | $0.01 | x402 market research: which paid APIs agents really buy (unique paying wallets, 30 days), the price range that sells, repeat-buyer signal, and any seller's rank. 50,000+ endpoints, recomputed daily. Free leaderboard: https://api.koreaapi.dev/x402 |
 | `GET /v1/realestate/insight` | $0.02 | Market signals we compute daily: complexes at new 2-year record prices, biggest drops from peak, high jeonse-to-price ratio (deposit risk), district YoY price per pyeong |
 | `GET /v1/realestate/buying-cost` | $0.02 | Everything a Korean home buyer pays on top of the price: acquisition tax with multi-home surcharge and first-home relief, legal max brokerage fee, National Housing Bond discount, stamp duty, registration fee, 60-day deadline |
