@@ -41,17 +41,20 @@ Full runnable examples: [`examples/fetch.mjs`](examples/fetch.mjs) (HTTP), [`exa
 One hook in your own x402 client checks each URL before your agent signs a payment. It is free unless there is something to save.
 
 ```js
+const PLANNED_CALLS = 1; // how many times you expect to call the same URL
 client.onBeforePaymentCreation(async ({ paymentRequired }) => {
   const url = paymentRequired.resource?.url;
   if (!url || url.startsWith('https://api.koreaapi.dev')) return;
-  const r = await fetch('https://api.koreaapi.dev/v1/x402/check?calls=10&url=' + encodeURIComponent(url));
-  const j = await r.json();
-  if (r.status === 402 && j.you_save) return { abort: true, reason: 'Cheaper match exists: ' + JSON.stringify(j.you_save.found) };
-  if (j.verdict === 'do_not_pay_now') return { abort: true, reason: 'Seller is not responding' };
+  try { // if the check is slow or down, the purchase goes ahead as usual
+    const r = await fetch('https://api.koreaapi.dev/v1/x402/check?calls=' + PLANNED_CALLS + '&url=' + encodeURIComponent(url), { signal: AbortSignal.timeout(6000) });
+    const j = await r.json();
+    if (r.status === 402 && j.you_save) console.warn('Cheaper match exists', j.you_save); // to block instead: return { abort: true, reason: 'Cheaper match exists' };
+    if (j.verdict === 'do_not_pay_now') return { abort: true, reason: 'Seller is not responding' };
+  } catch {}
 });
 ```
 
-`client` is an `x402Client` from `@x402/fetch`. Matching compares seller descriptions, so check that the output fits before switching for many calls. The URL you check is sent to our server; nothing about your wallet is.
+`client` is an `x402Client` from `@x402/fetch`. Matching compares seller descriptions, so check that the output fits before switching for many calls. The full URL you check, query string included, is sent to our server; nothing about your wallet is.
 
 ## MCP
 
