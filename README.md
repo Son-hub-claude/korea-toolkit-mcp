@@ -1,5 +1,7 @@
 # Korea Toolkit — Korean data & language tools for AI agents
 
+[![x402 payers](https://api.koreaapi.dev/x402/badge/api.koreaapi.dev.svg)](https://api.koreaapi.dev/x402?host=api.koreaapi.dev)
+
 Pay-per-call API and remote MCP server for things agents get wrong about Korea: **Korean addresses and names in English, public holidays and business days, government grants and benefits, public-sector jobs, housing subscriptions, procurement tenders, real-estate prices and business registration checks.**
 
 - **No signup, no API key.** Pay per call in USDC on Base with [x402](https://x402.org). Unpaid requests get HTTP `402` with the price and a sample response.
@@ -40,7 +42,7 @@ Endpoint: `https://api.koreaapi.dev/mcp` (stateless Streamable HTTP). `tools/lis
 
 **Claude Desktop, Claude Code or Codex:** add an x402 wallet with [Coinbase Payments MCP](https://www.coinbase.com/developer-platform/discover/launches/payments-mcp) (`npx @coinbase/payments-mcp`, fund it with a few cents of USDC on Base), then add this server as a remote MCP server (`https://api.koreaapi.dev/mcp`). Calls are paid automatically at $0.001–$0.02 each.
 
-Tools: `korean_apartment_complex_report`, `korean_apartment_market_signals`, `korean_home_buying_cost`, `krw_amount_to_korean`, `validate_korean_business_number`, `korean_particle`, `hangul_decompose`, `korean_romanize_address_name`, `korean_phone_number_check`, `korean_vat_calculator`, `korean_age_calculator`, `korea_net_salary_calculator`, `krw_exchange_rates`, `korea_today_brief`, `korean_character_count`, `korean_numbers_to_speech`, `korea_stock_market_prices`, `korean_public_holidays`, `korean_business_day_check`, `korean_business_days_add`, `korean_business_days_count`, `korean_startup_grants_search`, `korean_business_status_check`, `korean_apartment_transaction_prices`, `korean_apartments_for_budget`, `korea_restaurants_for_visitors`, `korea_restaurant_details`, `korean_company_lookup`, `korean_government_benefits_search`, `korean_public_jobs_search`, `korean_housing_subscription_schedule`, `korean_qualification_exam_schedule`, `korean_public_procurement_bids`
+Tools: `x402_demand_research`, `korean_apartment_complex_report`, `korean_apartment_market_signals`, `korean_home_buying_cost`, `krw_amount_to_korean`, `validate_korean_business_number`, `korean_particle`, `hangul_decompose`, `korean_romanize_address_name`, `korean_phone_number_check`, `korean_vat_calculator`, `korean_age_calculator`, `korea_net_salary_calculator`, `krw_exchange_rates`, `korea_today_brief`, `korean_character_count`, `korean_numbers_to_speech`, `korea_stock_market_prices`, `korean_public_holidays`, `korean_business_day_check`, `korean_business_days_add`, `korean_business_days_count`, `korean_startup_grants_search`, `korean_business_status_check`, `korean_apartment_transaction_prices`, `korean_apartments_for_budget`, `korea_restaurants_for_visitors`, `korea_restaurant_details`, `korean_company_lookup`, `korean_government_benefits_search`, `korean_public_jobs_search`, `korean_housing_subscription_schedule`, `korean_qualification_exam_schedule`, `korean_public_procurement_bids`
 
 ## Endpoints and prices (USD per call)
 
@@ -64,6 +66,7 @@ Tools: `korean_apartment_complex_report`, `korean_apartment_market_signals`, `ko
 | `GET /v1/grants` | $0.02 | Open Korean government startup programs (K-Startup): funding, accelerators, vouchers, deadlines |
 | `GET /v1/bizstatus` | $0.01 | Live NTS status of a Korean business: active, suspended or closed |
 | `GET /v1/realestate/apt` | $0.02 | Official MOLIT apartment sale/rent transactions by district and month, with medians |
+| `GET /v1/x402/demand` | $0.01 | x402 market research: which paid APIs agents really buy (unique paying wallets, 30 days), the price range that sells, repeat-buyer signal, and any seller's rank. 50,000+ endpoints, recomputed daily. Free leaderboard: https://api.koreaapi.dev/x402 |
 | `GET /v1/realestate/insight` | $0.02 | Market signals we compute daily: complexes at new 2-year record prices, biggest drops from peak, high jeonse-to-price ratio (deposit risk), district YoY price per pyeong |
 | `GET /v1/realestate/buying-cost` | $0.02 | Everything a Korean home buyer pays on top of the price: acquisition tax with multi-home surcharge and first-home relief, legal max brokerage fee, National Housing Bond discount, stamp duty, registration fee, 60-day deadline |
 | `GET /v1/realestate/complex` | $0.02 | One-call apartment complex report by name: prices per unit size, 2-year high, change vs a year ago, jeonse ratio, district rank |
