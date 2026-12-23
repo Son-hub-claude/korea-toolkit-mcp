@@ -7,7 +7,7 @@ Pay-per-call API and remote MCP server for things agents get wrong about Korea: 
 - **No signup, no API key.** Pay per call in USDC on Base with [x402](https://x402.org). Unpaid requests get HTTP `402` with the price and a sample response.
 - **Failed calls are free.** Errors (400/503) are never settled.
 - **Free trial, no wallet:** add `?trial=1` (or header `X-Free-Trial: 1`) to any endpoint for up to 5 free calls per day. MCP tool calls without payment are also free up to 5 per day.
-- **HTTP:** `https://api.koreaapi.dev` · **MCP (Streamable HTTP):** `https://api.koreaapi.dev/mcp` (26 tools, listing is free)
+- **HTTP:** `https://api.koreaapi.dev` · **MCP (Streamable HTTP):** `https://api.koreaapi.dev/mcp` (36 tools, listing is free)
 - **Docs for agents:** [`/llms.txt`](https://api.koreaapi.dev/llms.txt) · [`/openapi.json`](https://api.koreaapi.dev/openapi.json)
 - **Free sample, no payment:** [`koreaapi.dev/today.json`](https://koreaapi.dev/today.json) — today's Korean public deadlines
 
@@ -60,7 +60,7 @@ client.onBeforePaymentCreation(async ({ paymentRequired }) => {
 
 Endpoint: `https://api.koreaapi.dev/mcp` (stateless Streamable HTTP). `tools/list` is free; each `tools/call` is paid with x402 inside the MCP request `_meta` (the [`@x402/mcp`](https://www.npmjs.com/package/@x402/mcp) scheme). Use an x402-aware MCP client such as `createx402MCPClient` — see [`examples/mcp.mjs`](examples/mcp.mjs). Plain MCP clients get the first 5 calls a day free, then a payment-required error.
 
-**Claude Desktop, Claude Code or Codex:** add an x402 wallet with [Coinbase Payments MCP](https://www.coinbase.com/developer-platform/discover/launches/payments-mcp) (`npx @coinbase/payments-mcp`, fund it with a few cents of USDC on Base), then add this server as a remote MCP server (`https://api.koreaapi.dev/mcp`). Calls are paid automatically at $0.001–$0.02 each.
+**Claude Desktop, Claude Code or Codex:** add an x402 wallet with [Coinbase Payments MCP](https://www.coinbase.com/developer-platform/discover/launches/payments-mcp) (`npx @coinbase/payments-mcp`, fund it with a few cents of USDC on Base), then add this server as a remote MCP server (`https://api.koreaapi.dev/mcp`). Calls are paid automatically at $0.01–$0.02 each.
 
 Tools: `x402_check_before_paying`, `x402_demand_research`, `korean_apartment_complex_report`, `korean_apartment_market_signals`, `korean_home_buying_cost`, `krw_amount_to_korean`, `validate_korean_business_number`, `korean_particle`, `hangul_decompose`, `korean_romanize_address_name`, `korean_phone_number_check`, `korean_vat_calculator`, `korean_age_calculator`, `korea_net_salary_calculator`, `krw_exchange_rates`, `korea_today_brief`, `korean_character_count`, `korean_numbers_to_speech`, `korea_stock_market_prices`, `korean_public_holidays`, `korean_business_day_check`, `korean_business_days_add`, `korean_business_days_count`, `korean_startup_grants_search`, `korean_business_status_check`, `korean_apartment_transaction_prices`, `korean_apartments_for_budget`, `korea_restaurants_for_visitors`, `korea_restaurant_details`, `korean_company_lookup`, `korean_government_benefits_search`, `korean_public_jobs_search`, `korean_housing_subscription_schedule`, `korean_qualification_exam_schedule`, `korean_public_procurement_bids`
 
@@ -68,17 +68,17 @@ Tools: `x402_check_before_paying`, `x402_demand_research`, `korean_apartment_com
 
 | Endpoint | Price | What it does |
 |---|---|---|
-| `GET /v1/amount` | $0.001 | KRW amount in Korean words for contracts/invoices (3500000 → 삼백오십만원, 일금…정, Hanja form) |
-| `GET /v1/bizno` | $0.001 | Offline checksum for a Korean business registration number (사업자등록번호) |
-| `GET /v1/josa` | $0.001 | Correct Korean particle after a word (서울 + 으로/로 → 서울로) |
-| `GET /v1/hangul` | $0.001 | Split Hangul into jamo / initial consonants (대한민국 → ㄷㅎㅁㄱ) |
-| `GET /v1/romanize` | $0.001 | Korean address → English address (one line + form fields: line 1/2, city, province), Korean name → passport-style English, Revised Romanization with sound changes |
-| `GET /v1/phone` | $0.001 | Korean phone number check: valid, type (mobile, landline + region, 070, 050X, 080, 15XX), 010-1234-5678 format, E.164 (+82...), SMS-capable |
-| `GET /v1/vat` | $0.001 | Korean 10% VAT: split a total into 공급가액/세액 or add VAT to a supply value, won rounding, total in contract-style Korean words |
-| `GET /v1/age` | $0.001 | Korean age from a birth date: 만 나이 (legal), 연 나이 (military, alcohol/tobacco), 세는 나이, zodiac 띠, next birthday |
-| `GET /v1/charcount` | $0.001 | Exact Korean character count (with/without spaces), UTF-8/EUC-KR/NEIS bytes, words, sentences; checks a limit like 자기소개서 1000자 and returns text trimmed to fit at a sentence end |
-| `GET /v1/readout` | $0.001 | Korean text → how it is read aloud, for TTS: 3개 → 세 개, 14:30 → 열네 시 삼십 분, 20살 → 스무 살, 6월 → 유월, phone numbers, dates, units, AI → 에이아이 |
-| `GET /v1/stocks/kr` | $0.005 | South Korean stock market: KOSPI, KOSDAQ, KOSPI 200, KRX 300 closes; or one stock by Korean name, 6-digit code or English name (Samsung, SK Hynix): OHLC, volume, market cap, ISIN, daily history. Official FSC end-of-day data (T+1) |
+| `GET /v1/amount` | $0.01 | KRW amount in Korean words for contracts/invoices (3500000 → 삼백오십만원, 일금…정, Hanja form) |
+| `GET /v1/bizno` | $0.01 | Offline checksum for a Korean business registration number (사업자등록번호) |
+| `GET /v1/josa` | $0.01 | Correct Korean particle after a word (서울 + 으로/로 → 서울로) |
+| `GET /v1/hangul` | $0.01 | Split Hangul into jamo / initial consonants (대한민국 → ㄷㅎㅁㄱ) |
+| `GET /v1/romanize` | $0.01 | Korean address → English address (one line + form fields: line 1/2, city, province), Korean name → passport-style English, Revised Romanization with sound changes |
+| `GET /v1/phone` | $0.01 | Korean phone number check: valid, type (mobile, landline + region, 070, 050X, 080, 15XX), 010-1234-5678 format, E.164 (+82...), SMS-capable |
+| `GET /v1/vat` | $0.01 | Korean 10% VAT: split a total into 공급가액/세액 or add VAT to a supply value, won rounding, total in contract-style Korean words |
+| `GET /v1/age` | $0.01 | Korean age from a birth date: 만 나이 (legal), 연 나이 (military, alcohol/tobacco), 세는 나이, zodiac 띠, next birthday |
+| `GET /v1/charcount` | $0.01 | Exact Korean character count (with/without spaces), UTF-8/EUC-KR/NEIS bytes, words, sentences; checks a limit like 자기소개서 1000자 and returns text trimmed to fit at a sentence end |
+| `GET /v1/readout` | $0.01 | Korean text → how it is read aloud, for TTS: 3개 → 세 개, 14:30 → 열네 시 삼십 분, 20살 → 스무 살, 6월 → 유월, phone numbers, dates, units, AI → 에이아이 |
+| `GET /v1/stocks/kr` | $0.01 | South Korean stock market: KOSPI, KOSDAQ, KOSPI 200, KRX 300 closes; or one stock by Korean name, 6-digit code or English name (Samsung, SK Hynix): OHLC, volume, market cap, ISIN, daily history. Official FSC end-of-day data (T+1) |
 | `GET /v1/holidays` | $0.01 | South Korean public holidays for a year (설날, 추석, substitute and temporary holidays) |
 | `GET /v1/businessday` | $0.01 | Is a date a working day in South Korea? |
 | `GET /v1/businessdays/add` | $0.01 | Date N Korean business days after a date (deadlines, T+N settlement, shipping) |
@@ -88,9 +88,10 @@ Tools: `x402_check_before_paying`, `x402_demand_research`, `korean_apartment_com
 | `GET /v1/realestate/apt` | $0.02 | Official MOLIT apartment sale/rent transactions by district and month, with medians |
 | `GET /v1/x402/check` | $0.002, only if you save | Check any x402 URL before you pay it: is it up, what it really charges, how many wallets bought it. Finds the same job at a lower price and calls each match live. **Free unless a verified cheaper match saves at least twice the fee**; the 402 shows the exact saving first. |
 | `GET /v1/x402/demand` | $0.01 | x402 market research: which paid APIs agents really buy (unique paying wallets, 30 days), the price range that sells, repeat-buyer signal, and any seller's rank. 50,000+ endpoints, recomputed daily. Free leaderboard: https://api.koreaapi.dev/x402 |
-| `GET /v1/realestate/insight` | $0.02 | Market signals we compute daily: complexes at new 2-year record prices, biggest drops from peak, high jeonse-to-price ratio (deposit risk), district YoY price per pyeong |
+| `GET /v1/weather/decide` | $0.01 | Weather for any city worldwide, answered as go, caution or stop for each hour (outdoor work, delivery, running, event, drone...), with the best window and the reason for every blocked one. Forecast data: MET Norway, CC BY 4.0 |
+| `GET /v1/realestate/insight` | $0.05 | Market signals we compute daily: complexes at new 2-year record prices, biggest drops from peak, high jeonse-to-price ratio (deposit risk), district YoY price per pyeong |
 | `GET /v1/realestate/buying-cost` | $0.02 | Everything a Korean home buyer pays on top of the price: acquisition tax with multi-home surcharge and first-home relief, legal max brokerage fee, National Housing Bond discount, stamp duty, registration fee, 60-day deadline |
-| `GET /v1/realestate/complex` | $0.02 | One-call apartment complex report by name: prices per unit size, 2-year high, change vs a year ago, jeonse ratio, district rank |
+| `GET /v1/realestate/complex` | $0.05 | One-call apartment complex report by name: prices per unit size, 2-year high, change vs a year ago, jeonse ratio, district rank |
 | `GET /v1/realestate/budget` | $0.02 | Which apartments fit a budget: Seoul/Gyeonggi/Incheon/Busan complexes by 12-month median sale price |
 | `GET /v1/tour/restaurants` | $0.01 | Restaurants in Korea for visitors, in English, by city/district/coordinates/cuisine |
 | `GET /v1/tour/restaurant` | $0.01 | Details of one restaurant: hours, closed days, menu |

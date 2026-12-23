@@ -1,6 +1,6 @@
 // Pay-per-call HTTP example: one GET, payment handled automatically on 402.
 // npm i @x402/fetch @x402/evm viem   ·   PRIVATE_KEY=0x... node fetch.mjs
-// The wallet needs a little USDC on Base (each call costs $0.001–$0.02).
+// The wallet needs a little USDC on Base (each call costs $0.002–$0.05).
 import { wrapFetchWithPaymentFromConfig, decodePaymentResponseHeader } from '@x402/fetch';
 import { ExactEvmScheme } from '@x402/evm';
 import { privateKeyToAccount } from 'viem/accounts';
