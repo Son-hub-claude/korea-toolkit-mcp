@@ -4,10 +4,17 @@
 
 Pay-per-call API and remote MCP server for things agents get wrong about Korea: **Korean addresses and names in English, public holidays and business days, government grants and benefits, public-sector jobs, housing subscriptions, procurement tenders, real-estate prices and business registration checks.**
 
+**Original analysis you cannot get elsewhere**
+
+- **Tender forecast** (`korean_tender_forecast`, `GET /v1/bids/forecast`): which Korean government service contracts will be put out to tender next, when, by which agency and at what price. 50,000 forecasts from 557,420 past notices, tested against real 2026 notices (81% of grade A contracts came back, 74% within 30 days of the forecast).
+- **What Korean schools buy** (`korean_school_purchases`, `GET /v1/schools/purchases`): 1,002 products from 445,489 purchase contracts of 853 schools. Peak months, usual order totals, supplier concentration, words used in contract titles and real contracts. For S2B (학교장터) sellers and importers.
+
+People can browse both for free in Korean: [koreaapi.dev/school](https://koreaapi.dev/school), [koreaapi.dev/bids/forecast](https://koreaapi.dev/bids/forecast).
+
 - **No signup, no API key.** Pay per call in USDC on Base with [x402](https://x402.org). Unpaid requests get HTTP `402` with the price and a sample response.
 - **Failed calls are free.** Errors (400/503) are never settled.
-- **Free trial, no wallet:** add `?trial=1` (or header `X-Free-Trial: 1`) to any endpoint for up to 5 free calls per day. MCP tool calls without payment are also free up to 5 per day.
-- **HTTP:** `https://api.koreaapi.dev` · **MCP (Streamable HTTP):** `https://api.koreaapi.dev/mcp` (36 tools, listing is free)
+- **Free trial, no wallet:** add `?trial=1` (or header `X-Free-Trial: 1`) to any endpoint except the two whole-file downloads for up to 5 free calls per day. MCP tool calls without payment are also free up to 5 per day.
+- **HTTP:** `https://api.koreaapi.dev` · **MCP (Streamable HTTP):** `https://api.koreaapi.dev/mcp` (38 tools, listing is free)
 - **Docs for agents:** [`/llms.txt`](https://api.koreaapi.dev/llms.txt) · [`/openapi.json`](https://api.koreaapi.dev/openapi.json)
 - **Free sample, no payment:** [`koreaapi.dev/today.json`](https://koreaapi.dev/today.json) — today's Korean public deadlines
 
@@ -19,6 +26,19 @@ curl "https://api.koreaapi.dev/v1/romanize?type=address&trial=1&text=서울특�
 # → {"english":"152 Teheran-ro, Gangnam-gu, Seoul", "fields":{"address_line1":"152 Teheran-ro","city":"Seoul",...}}
 
 # Without ?trial=1 you get HTTP 402 with the price and a sample response
+```
+
+```bash
+# Which Seoul cleaning contracts will be put out to tender next?
+curl "https://api.koreaapi.dev/v1/bids/forecast?field=cleaning&region=Seoul&min_grade=A&trial=1"
+# → {"total":136,"results":[{"expectedNotice":{"date":"2026-12-29","earliest":"2026-12-10","latest":"2027-01-18"},
+#     "confidence":{"grade":"A","cameBackInTest":0.82}, "title":"송파구의회 청사 청소용역 계약", "agency":"서울특별시 송파구",
+#     "lastNotice":{"posted":"2025-12-29","priceKRW":94017000,...}, "failedBidChancePercent":1, "en":{"agency":"Songpa-gu, Seoul",...}}]}
+
+# When do Korean schools buy fans, and how much do they spend?
+curl "https://api.koreaapi.dev/v1/schools/purchases?q=fan&trial=1"
+# → {"results":[{"item":"선풍기","itemEn":"electric fans","schools":254,"contracts":385,"orderTotalKRW":{"median":178000,...},
+#     "peakMonths":[5,6],"suppliers":{"count":110,"biggestShare":0.226},"namesSchoolsUse":["선풍기","벽걸이 선풍기",...],...}]}
 ```
 
 ```js
@@ -60,14 +80,18 @@ client.onBeforePaymentCreation(async ({ paymentRequired }) => {
 
 Endpoint: `https://api.koreaapi.dev/mcp` (stateless Streamable HTTP). `tools/list` is free; each `tools/call` is paid with x402 inside the MCP request `_meta` (the [`@x402/mcp`](https://www.npmjs.com/package/@x402/mcp) scheme). Use an x402-aware MCP client such as `createx402MCPClient` — see [`examples/mcp.mjs`](examples/mcp.mjs). Plain MCP clients get the first 5 calls a day free, then a payment-required error.
 
-**Claude Desktop, Claude Code or Codex:** add an x402 wallet with [Coinbase Payments MCP](https://www.coinbase.com/developer-platform/discover/launches/payments-mcp) (`npx @coinbase/payments-mcp`, fund it with a few cents of USDC on Base), then add this server as a remote MCP server (`https://api.koreaapi.dev/mcp`). Calls are paid automatically at $0.01–$0.02 each.
+**Claude Desktop, Claude Code or Codex:** add an x402 wallet with [Coinbase Payments MCP](https://www.coinbase.com/developer-platform/discover/launches/payments-mcp) (`npx @coinbase/payments-mcp`, fund it with a few cents of USDC on Base), then add this server as a remote MCP server (`https://api.koreaapi.dev/mcp`). Calls are paid automatically at $0.01–$0.05 each.
 
-Tools: `x402_check_before_paying`, `x402_demand_research`, `korean_apartment_complex_report`, `korean_apartment_market_signals`, `korean_home_buying_cost`, `krw_amount_to_korean`, `validate_korean_business_number`, `korean_particle`, `hangul_decompose`, `korean_romanize_address_name`, `korean_phone_number_check`, `korean_vat_calculator`, `korean_age_calculator`, `korea_net_salary_calculator`, `krw_exchange_rates`, `korea_today_brief`, `korean_character_count`, `korean_numbers_to_speech`, `korea_stock_market_prices`, `korean_public_holidays`, `korean_business_day_check`, `korean_business_days_add`, `korean_business_days_count`, `korean_startup_grants_search`, `korean_business_status_check`, `korean_apartment_transaction_prices`, `korean_apartments_for_budget`, `korea_restaurants_for_visitors`, `korea_restaurant_details`, `korean_company_lookup`, `korean_government_benefits_search`, `korean_public_jobs_search`, `korean_housing_subscription_schedule`, `korean_qualification_exam_schedule`, `korean_public_procurement_bids`
+Tools: `korean_tender_forecast`, `korean_school_purchases`, `x402_check_before_paying`, `x402_demand_research`, `korean_apartment_complex_report`, `korean_apartment_market_signals`, `korean_home_buying_cost`, `krw_amount_to_korean`, `validate_korean_business_number`, `korean_particle`, `hangul_decompose`, `korean_romanize_address_name`, `korean_phone_number_check`, `korean_vat_calculator`, `korean_age_calculator`, `korea_net_salary_calculator`, `krw_exchange_rates`, `korea_today_brief`, `korean_character_count`, `korean_numbers_to_speech`, `korea_stock_market_prices`, `korean_public_holidays`, `korean_business_day_check`, `korean_business_days_add`, `korean_business_days_count`, `korean_startup_grants_search`, `korean_business_status_check`, `korean_apartment_transaction_prices`, `korean_apartments_for_budget`, `korea_restaurants_for_visitors`, `korea_restaurant_details`, `korean_company_lookup`, `korean_government_benefits_search`, `korean_public_jobs_search`, `korean_housing_subscription_schedule`, `korean_qualification_exam_schedule`, `korean_public_procurement_bids`
 
 ## Endpoints and prices (USD per call)
 
 | Endpoint | Price | What it does |
 |---|---|---|
+| `GET /v1/bids/forecast` | $0.05 | Forecast of Korean government service tenders for the next 12 months: expected date and range, agency, last price, chance of a failed bid. Filter by field, region, keyword, price, date |
+| `GET /v1/schools/purchases` | $0.05 | What Korean schools buy, when and for how much. Search by product or occasion (Korean or English), month, category or school level |
+| `GET /v1/bids/forecast/month` | $1.00 | One whole month of the forecast in one file (up to about 7,700 rows) |
+| `GET /v1/schools/purchases/all` | $1.00 | All 1,002 products, 25 categories and 65 school occasions in one JSON file |
 | `GET /v1/amount` | $0.01 | KRW amount in Korean words for contracts/invoices (3500000 → 삼백오십만원, 일금…정, Hanja form) |
 | `GET /v1/bizno` | $0.01 | Offline checksum for a Korean business registration number (사업자등록번호) |
 | `GET /v1/josa` | $0.01 | Correct Korean particle after a word (서울 + 으로/로 → 서울로) |
