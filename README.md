@@ -11,6 +11,23 @@ Pay-per-call API and remote MCP server for things agents get wrong about Korea: 
 
 People can browse both for free in Korean: [koreaapi.dev/school](https://koreaapi.dev/school), [koreaapi.dev/bids/forecast](https://koreaapi.dev/bids/forecast).
 
+**Python dependency checks, for any country**
+
+- `check_python_requirements`, `explain_python_error`, `python_package_versions` on their own MCP server: `https://api.koreaapi.dev/mcp/python` (HTTP: `/v1/py/requirements`, `/v1/py/error`, `/v1/py/package`).
+- We install each version of popular PyPI packages the way pip does today, run it, and trace every crash to the release that caused it. The pin that fixes it is installed and run again before we list it.
+- You pay ($0.02) only when a problem is found. A clean list or an unknown error is always free. People can use all of it free at [koreaapi.dev/py](https://koreaapi.dev/py).
+
+```bash
+# Before installing an old requirements.txt (free, 5 calls a day)
+curl -s --data-binary @requirements.txt "https://api.koreaapi.dev/v1/py/requirements?trial=1"
+# openai==1.30.0 → TypeError: Client.__init__() got an unexpected keyword argument 'proxies'
+#                  httpx 0.28.0 (released 2024-11-28) no longer accepts proxies=  →  add httpx<0.28.0
+```
+
+```bash
+claude mcp add --transport http python-pins https://api.koreaapi.dev/mcp/python
+```
+
 - **No signup, no API key.** Pay per call in USDC on Base with [x402](https://x402.org). Unpaid requests get HTTP `402` with the price and a sample response.
 - **Failed calls are free.** Errors (400/503) are never settled.
 - **Free trial, no wallet:** add `?trial=1` (or header `X-Free-Trial: 1`) to any endpoint except the two whole-file downloads for up to 5 free calls per day. MCP tool calls without payment are also free up to 5 per day.
