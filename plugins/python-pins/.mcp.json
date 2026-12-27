@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "python-pins": { "type": "http", "url": "https://api.koreaapi.dev/mcp/python" }
+  }
+}

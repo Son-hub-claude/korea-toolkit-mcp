@@ -1,0 +1,14 @@
+{
+  "name": "still-runs",
+  "owner": { "name": "Korea Toolkit", "url": "https://koreaapi.dev/py" },
+  "description": "Python code and dependency checks from real installs",
+  "plugins": [
+    {
+      "name": "python-pins",
+      "source": "./plugins/python-pins",
+      "description": "Finds Python functions and arguments that today's package releases have removed, and pins that crash when installed today, with a fix that was run.",
+      "category": "development",
+      "keywords": ["python", "pip", "requirements", "dependencies", "deprecated", "breaking-changes"]
+    }
+  ]
+}

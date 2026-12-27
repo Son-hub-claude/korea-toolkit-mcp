@@ -11,21 +11,31 @@ Pay-per-call API and remote MCP server for things agents get wrong about Korea: 
 
 People can browse both for free in Korean: [koreaapi.dev/school](https://koreaapi.dev/school), [koreaapi.dev/bids/forecast](https://koreaapi.dev/bids/forecast).
 
-**Python dependency checks, for any country**
+**Python code and dependency checks, for any country**
 
-- `check_python_requirements`, `explain_python_error`, `python_package_versions` on their own MCP server: `https://api.koreaapi.dev/mcp/python` (HTTP: `/v1/py/requirements`, `/v1/py/error`, `/v1/py/package`).
-- We install each version of popular PyPI packages the way pip does today, run it, and trace every crash to the release that caused it. The pin that fixes it is installed and run again before we list it.
-- You pay ($0.02) only when a problem is found. A clean list or an unknown error is always free. People can use all of it free at [koreaapi.dev/py](https://koreaapi.dev/py).
+- `check_python_code` (`/v1/py/code`): paste a file, a notebook or a whole project and get every import, function, class, method and keyword argument that no longer exists in today's releases: the line, the release that removed it, the error you would see and what to use instead. Covers about 400 popular packages and the standard library. For the names that are most common in older code, the fix comes with an example that we ran on both versions.
+- `python_breaking_changes` (`/v1/py/changes`): everything one package removed between two versions, for example pandas from 1.5.3.
+- `check_python_requirements`, `explain_python_error`, `python_package_versions` (`/v1/py/requirements`, `/v1/py/error`, `/v1/py/package`): which pins crash when installed today, the release that broke them, and a pin that we installed and ran.
+- All five are on one MCP server: `https://api.koreaapi.dev/mcp/python`. You pay ($0.02) only when a problem is found. Clean code, a clean list or an unknown error is always free. People can use all of it free at [koreaapi.dev/py](https://koreaapi.dev/py), and look names up at [koreaapi.dev/py/removed](https://koreaapi.dev/py/removed).
 
 ```bash
-# Before installing an old requirements.txt (free, 5 calls a day)
+# After writing code from memory, or before running an old script (free, 5 calls a day)
+curl -s --data-binary @app.py "https://api.koreaapi.dev/v1/py/code?trial=1"
+# line 14  df.append(...)  → removed in pandas 2.0.0, use pandas.concat
+
+# Before installing an old requirements.txt
 curl -s --data-binary @requirements.txt "https://api.koreaapi.dev/v1/py/requirements?trial=1"
 # openai==1.30.0 → TypeError: Client.__init__() got an unexpected keyword argument 'proxies'
 #                  httpx 0.28.0 (released 2024-11-28) no longer accepts proxies=  →  add httpx<0.28.0
 ```
 
 ```bash
+# The MCP server alone
 claude mcp add --transport http python-pins https://api.koreaapi.dev/mcp/python
+
+# Or as a Claude Code plugin, with two skills that say when to use it
+claude plugin marketplace add Son-hub-claude/korea-toolkit-mcp
+claude plugin install python-pins@still-runs
 ```
 
 - **No signup, no API key.** Pay per call in USDC on Base with [x402](https://x402.org). Unpaid requests get HTTP `402` with the price and a sample response.

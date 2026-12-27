@@ -1,0 +1,22 @@
+{
+  "name": "python-pins",
+  "version": "1.1.0",
+  "description": "Checks Python code for functions, classes and arguments that today's package releases have removed, and pinned requirements for versions that crash when installed today. Names the release that caused it and a fix that was run.",
+  "author": {
+    "name": "Korea Toolkit",
+    "url": "https://koreaapi.dev/py"
+  },
+  "homepage": "https://koreaapi.dev/py",
+  "repository": "https://github.com/Son-hub-claude/korea-toolkit-mcp",
+  "license": "MIT",
+  "keywords": [
+    "python",
+    "pip",
+    "requirements",
+    "dependencies",
+    "deprecated",
+    "breaking-changes",
+    "attributeerror",
+    "importerror"
+  ]
+}
