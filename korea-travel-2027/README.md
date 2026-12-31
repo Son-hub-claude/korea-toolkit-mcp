@@ -13,6 +13,8 @@ Seoul's four main palaces (Gyeongbokgung, Changdeokgung, Changgyeonggung, Deoksu
 | 2027-10-12 | Tue |
 | 2027-12-28 | Tue |
 
+**Seollal (Lunar New Year), February 6–9:** the palaces are open on all four holiday days and closed on Wednesday, February 10. [Day by day: palaces, museum, banks, shops](seollal-2027.md)
+
 ## The rule
 
 Gyeongbokgung closes on Tuesdays, the other three on Mondays. When that day is a public holiday (substitute holidays included), the palace opens and closes on the first day after it that is not a holiday. Source: [Royal Palaces and Tombs Center](https://royal.khs.go.kr/ROYAL/contents/R702000000.do). It worked this way at Seollal 2025 (closed Friday, January 31) and Seollal 2026 (closed Thursday, February 19).
@@ -23,6 +25,8 @@ The 2027 dates are our own calculation from that rule and the 2027 public holida
 
 - [palaces-and-holidays-2027.csv](palaces-and-holidays-2027.csv): every closing day and public holiday
 - [all-four-palaces-closed-2027.ics](all-four-palaces-closed-2027.ics): the eight days for your calendar
+- [seollal-2027.csv](seollal-2027.csv): February 5–11, day by day
+- [south-korea-public-holidays-2028.csv](south-korea-public-holidays-2028.csv) and [.ics](south-korea-public-holidays-2028.ics): the 18 public holidays of 2028 from the government's holiday data (Korea Astronomy and Space Science Institute), including Labor Day, Constitution Day and the substitute holiday on October 5
 
 ## Check your own dates
 
