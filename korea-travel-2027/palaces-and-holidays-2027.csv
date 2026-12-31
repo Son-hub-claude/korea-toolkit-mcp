@@ -1,0 +1,121 @@
+date,weekday,public_holiday,gyeongbokgung,changdeokgung_changgyeonggung_deoksugung
+2027-01-01,Fri,"New Year's Day",open,open
+2027-01-04,Mon,,open,closed
+2027-01-05,Tue,,closed,open
+2027-01-11,Mon,,open,closed
+2027-01-12,Tue,,closed,open
+2027-01-18,Mon,,open,closed
+2027-01-19,Tue,,closed,open
+2027-01-25,Mon,,open,closed
+2027-01-26,Tue,,closed,open
+2027-02-01,Mon,,open,closed
+2027-02-02,Tue,,closed,open
+2027-02-06,Sat,"Seollal (Lunar New Year)",open,open
+2027-02-07,Sun,"Seollal (Lunar New Year)",open,open
+2027-02-08,Mon,"Seollal (Lunar New Year)",open,open
+2027-02-09,Tue,"Substitute holiday (Seollal)",open,open
+2027-02-10,Wed,,closed,closed
+2027-02-15,Mon,,open,closed
+2027-02-16,Tue,,closed,open
+2027-02-22,Mon,,open,closed
+2027-02-23,Tue,,closed,open
+2027-03-01,Mon,"Independence Movement Day",open,open
+2027-03-02,Tue,,closed,closed
+2027-03-08,Mon,,open,closed
+2027-03-09,Tue,,closed,open
+2027-03-15,Mon,,open,closed
+2027-03-16,Tue,,closed,open
+2027-03-22,Mon,,open,closed
+2027-03-23,Tue,,closed,open
+2027-03-29,Mon,,open,closed
+2027-03-30,Tue,,closed,open
+2027-04-05,Mon,,open,closed
+2027-04-06,Tue,,closed,open
+2027-04-12,Mon,,open,closed
+2027-04-13,Tue,,closed,open
+2027-04-19,Mon,,open,closed
+2027-04-20,Tue,,closed,open
+2027-04-26,Mon,,open,closed
+2027-04-27,Tue,,closed,open
+2027-05-01,Sat,"Labor Day",open,open
+2027-05-03,Mon,"Substitute holiday (Labor Day)",open,open
+2027-05-04,Tue,,closed,closed
+2027-05-05,Wed,"Children's Day",open,open
+2027-05-10,Mon,,open,closed
+2027-05-11,Tue,,closed,open
+2027-05-13,Thu,"Buddha's Birthday",open,open
+2027-05-17,Mon,,open,closed
+2027-05-18,Tue,,closed,open
+2027-05-24,Mon,,open,closed
+2027-05-25,Tue,,closed,open
+2027-05-31,Mon,,open,closed
+2027-06-01,Tue,,closed,open
+2027-06-06,Sun,"Memorial Day",open,open
+2027-06-07,Mon,,open,closed
+2027-06-08,Tue,,closed,open
+2027-06-14,Mon,,open,closed
+2027-06-15,Tue,,closed,open
+2027-06-21,Mon,,open,closed
+2027-06-22,Tue,,closed,open
+2027-06-28,Mon,,open,closed
+2027-06-29,Tue,,closed,open
+2027-07-05,Mon,,open,closed
+2027-07-06,Tue,,closed,open
+2027-07-12,Mon,,open,closed
+2027-07-13,Tue,,closed,open
+2027-07-17,Sat,"Constitution Day",open,open
+2027-07-19,Mon,"Substitute holiday (Constitution Day)",open,open
+2027-07-20,Tue,,closed,closed
+2027-07-26,Mon,,open,closed
+2027-07-27,Tue,,closed,open
+2027-08-02,Mon,,open,closed
+2027-08-03,Tue,,closed,open
+2027-08-09,Mon,,open,closed
+2027-08-10,Tue,,closed,open
+2027-08-15,Sun,"Liberation Day",open,open
+2027-08-16,Mon,"Substitute holiday (Liberation Day)",open,open
+2027-08-17,Tue,,closed,closed
+2027-08-23,Mon,,open,closed
+2027-08-24,Tue,,closed,open
+2027-08-30,Mon,,open,closed
+2027-08-31,Tue,,closed,open
+2027-09-06,Mon,,open,closed
+2027-09-07,Tue,,closed,open
+2027-09-13,Mon,,open,closed
+2027-09-14,Tue,"Chuseok (Korean Thanksgiving)",open,open
+2027-09-15,Wed,"Chuseok (Korean Thanksgiving)",open,open
+2027-09-16,Thu,"Chuseok (Korean Thanksgiving)",open,open
+2027-09-17,Fri,,closed,open
+2027-09-20,Mon,,open,closed
+2027-09-21,Tue,,closed,open
+2027-09-27,Mon,,open,closed
+2027-09-28,Tue,,closed,open
+2027-10-03,Sun,"National Foundation Day",open,open
+2027-10-04,Mon,"Substitute holiday (National Foundation Day)",open,open
+2027-10-05,Tue,,closed,closed
+2027-10-09,Sat,"Hangul Day",open,open
+2027-10-11,Mon,"Substitute holiday (Hangul Day)",open,open
+2027-10-12,Tue,,closed,closed
+2027-10-18,Mon,,open,closed
+2027-10-19,Tue,,closed,open
+2027-10-25,Mon,,open,closed
+2027-10-26,Tue,,closed,open
+2027-11-01,Mon,,open,closed
+2027-11-02,Tue,,closed,open
+2027-11-08,Mon,,open,closed
+2027-11-09,Tue,,closed,open
+2027-11-15,Mon,,open,closed
+2027-11-16,Tue,,closed,open
+2027-11-22,Mon,,open,closed
+2027-11-23,Tue,,closed,open
+2027-11-29,Mon,,open,closed
+2027-11-30,Tue,,closed,open
+2027-12-06,Mon,,open,closed
+2027-12-07,Tue,,closed,open
+2027-12-13,Mon,,open,closed
+2027-12-14,Tue,,closed,open
+2027-12-20,Mon,,open,closed
+2027-12-21,Tue,,closed,open
+2027-12-25,Sat,"Christmas Day",open,open
+2027-12-27,Mon,"Substitute holiday (Christmas Day)",open,open
+2027-12-28,Tue,,closed,closed

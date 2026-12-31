@@ -1,0 +1,69 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//koreaapi.dev//Korea trip dates//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:palaces-closed-20270210@koreaapi.dev
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+SUMMARY:Seoul: all 4 main palaces closed
+DESCRIPTION:https://koreaapi.dev/en/korea-trip-dates
+END:VEVENT
+BEGIN:VEVENT
+UID:palaces-closed-20270302@koreaapi.dev
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270302
+DTEND;VALUE=DATE:20270303
+SUMMARY:Seoul: all 4 main palaces closed
+DESCRIPTION:https://koreaapi.dev/en/korea-trip-dates
+END:VEVENT
+BEGIN:VEVENT
+UID:palaces-closed-20270504@koreaapi.dev
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:Seoul: all 4 main palaces closed
+DESCRIPTION:https://koreaapi.dev/en/korea-trip-dates
+END:VEVENT
+BEGIN:VEVENT
+UID:palaces-closed-20270720@koreaapi.dev
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270721
+SUMMARY:Seoul: all 4 main palaces closed
+DESCRIPTION:https://koreaapi.dev/en/korea-trip-dates
+END:VEVENT
+BEGIN:VEVENT
+UID:palaces-closed-20270817@koreaapi.dev
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270818
+SUMMARY:Seoul: all 4 main palaces closed
+DESCRIPTION:https://koreaapi.dev/en/korea-trip-dates
+END:VEVENT
+BEGIN:VEVENT
+UID:palaces-closed-20271005@koreaapi.dev
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271005
+DTEND;VALUE=DATE:20271006
+SUMMARY:Seoul: all 4 main palaces closed
+DESCRIPTION:https://koreaapi.dev/en/korea-trip-dates
+END:VEVENT
+BEGIN:VEVENT
+UID:palaces-closed-20271012@koreaapi.dev
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271012
+DTEND;VALUE=DATE:20271013
+SUMMARY:Seoul: all 4 main palaces closed
+DESCRIPTION:https://koreaapi.dev/en/korea-trip-dates
+END:VEVENT
+BEGIN:VEVENT
+UID:palaces-closed-20271228@koreaapi.dev
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271228
+DTEND;VALUE=DATE:20271229
+SUMMARY:Seoul: all 4 main palaces closed
+DESCRIPTION:https://koreaapi.dev/en/korea-trip-dates
+END:VEVENT
+END:VCALENDAR
