@@ -1,0 +1,12 @@
+item,unit,value_2026,value_2027,effective,note
+minimum_wage,KRW per hour,10320,10700,2027-01-01,"2,236,300 KRW a month for 209 paid hours"
+flat_tax_foreign_workers,percent,19,21,2027-01-01,"Pay of 2026 still uses 19 percent"
+small_company_income_tax_cut_youth,years,5,5 to 10,2027-01-01,"90 percent off, up to 2,000,000 KRW a year; years depend on the region of the workplace; list of regions not final"
+national_pension_employee,percent,4.75,5.0,2027-01-01,
+employment_insurance_employee,percent,0.9,1.0,2027-01-01,"E-9 and H-2 only if they joined the unemployment benefit part"
+long_term_care_on_health_premium,percent,13.14,13.90,2027-01-01,
+health_insurance_employee,percent,3.595,3.595,2027-01-01,No change
+unemployment_benefit_min,KRW per day,66048,68480,2027-01-01,
+unemployment_benefit_max,KRW per day,68100,70568,2027-01-01,
+departure_fee_air,KRW,7000,7000,2027-01-01,No change
+k_eta_exemption_end,date,2026-12-31,2027-12-31,2027-01-01,"22 countries and regions"
