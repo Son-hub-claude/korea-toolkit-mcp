@@ -13,10 +13,11 @@ People can browse both for free in Korean: [koreaapi.dev/school](https://koreaap
 
 **Python code and dependency checks, for any country**
 
-- `check_python_code` (`/v1/py/code`): paste a file, a notebook or a whole project and get every import, function, class, method and keyword argument that no longer exists in today's releases: the line, the release that removed it, the error you would see and what to use instead. Covers about 400 popular packages and the standard library. For the names that are most common in older code, the fix comes with an example that we ran on both versions.
+- `check_python_code` (`/v1/py/code`): paste a file, a notebook or a whole project and get every import, function, class, method and keyword argument that no longer exists in today's releases: the line, the release that removed it, the error you would see and what to use instead. Covers 540 popular packages and the standard library. For the names that are most common in older code, the fix comes with an example that we ran on both versions. You also get one install command for everything the code needs, including packages that pip leaves out (`DataFrame.to_excel` needs openpyxl), always free.
 - `python_breaking_changes` (`/v1/py/changes`): everything one package removed between two versions, for example pandas from 1.5.3.
 - `check_python_requirements`, `explain_python_error`, `python_package_versions` (`/v1/py/requirements`, `/v1/py/error`, `/v1/py/package`): which pins crash when installed today, the release that broke them, and a pin that we installed and ran.
 - All five are on one MCP server: `https://api.koreaapi.dev/mcp/python`. You pay ($0.02) only when a problem is found. Clean code, a clean list or an unknown error is always free. People can use all of it free at [koreaapi.dev/py](https://koreaapi.dev/py), and look names up at [koreaapi.dev/py/removed](https://koreaapi.dev/py/removed).
+- Reading: [what Python packages removed in 2026](https://koreaapi.dev/py/2026), [the import has one name, pip wants another](https://koreaapi.dev/py/import-names), and [does Python code written by an AI run?](https://koreaapi.dev/py/ai-code-test) with the [120 scripts and their results](experiments/ai-written-scripts).
 
 ```bash
 # After writing code from memory, or before running an old script (free, 5 calls a day)

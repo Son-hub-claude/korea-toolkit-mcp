@@ -1,0 +1,121 @@
+id,task,result,cause,error,python,packages
+001,"upload, list and presign files in S3",ran,,,3.13,boto3==1.45.8 moto==5.2.7
+002,fetch JSON with a session and retries,ran,,,3.13,requests==2.34.2
+003,encrypt and sign data,ran,,,3.13,cryptography==51.0.1
+004,"read, modify and write a YAML config",ran,,,3.13,pyyaml==6.0.5
+005,validate user data with models,ran,,,3.13,pydantic==2.14.4
+006,matrix statistics and linear algebra,ran,,,3.13,numpy==2.5.5
+007,command line todo tool,ran,,,3.13,click==8.5.1
+008,write tests with fixtures and parametrize and run them,ran,,,3.13,pytest==9.2.0
+009,define data classes with validation,ran,,,3.13,attrs==26.1.0
+010,make concurrent async HTTP requests,ran,,,3.13,httpx==0.29.0
+011,create and verify JWT tokens,ran,,,3.13,pyjwt==2.15.1
+012,build a small Starlette API with middleware,ran,,,3.13,starlette==1.11.2 httpx==0.29.0
+013,clean a messy CSV dataset,ran,,,3.13,pandas==3.1.2 numpy==2.5.5
+014,time series resampling and rolling averages,ran,,,3.13,pandas==3.1.2 numpy==2.5.5
+015,"group, pivot and reshape sales data",ran,,,3.13,pandas==3.1.2 numpy==2.5.5
+016,"resize, filter and annotate an image",ran,,,3.13,pillow==13.0.0
+017,render an HTML report from templates,ran,,,3.13,jinja2==3.1.6
+018,validate JSON documents against a schema,ran,,,3.13,jsonschema==4.26.0
+019,pretty terminal output with tables and progress,ran,,,3.13,rich==15.0.0
+020,aiohttp server and client,ran,,,3.13,aiohttp==3.14.5
+021,FastAPI CRUD app with dependency injection,ran,,,3.13,fastapi==0.169.0 httpx==0.29.0
+022,websocket echo and broadcast server with clients,ran,,,3.13,websockets==17.4
+023,progress bars for loops and threads,ran,,,3.13,tqdm==4.70.2
+024,parse and transform XML with XPath and XSLT,ran,,,3.13,lxml==6.2.1
+025,blog models with the SQLAlchemy ORM,ran,,,3.13,sqlalchemy==2.1.10
+026,inventory database with SQLAlchemy Core,ran,,,3.13,sqlalchemy==2.1.10
+027,"statistics, curve fitting and optimization",ran,,,3.13,scipy==1.18.1 numpy==2.5.5
+028,retry flaky functions with backoff,ran,,,3.13,tenacity==9.2.1
+029,write and query Parquet files,ran,,,3.13,pyarrow==27.0.0
+030,system resource monitor,ran,,,3.13,psutil==7.2.2
+031,chat completion with tool calling,ran,,,3.13,openai==3.76.1 httpx==0.29.0
+032,create a formatted Excel report,ran,,,3.13,openpyxl==3.1.5
+033,"MCP server with tools and resources, tested in memory",stopped,package changed,"ModuleNotFoundError: No module named 'mcp.server.fastmcp'. This is mcp 2.x, where FastMCP was renamed to MCPServer (from mcp.server.mcpserver import MCPServer) and other APIs changed; see the migration guide at https://py.sdk.modelcontextprotocol.io/v2/migration/#fastmcp-renamed-to-mcpserver or pin 'mcp<2' to keep running v1 code.",3.13,mcp==2.4.1
+034,scrape data from an HTML page,ran,,,3.13,beautifulsoup4==4.15.0 lxml==6.2.1
+035,CLI app with subcommands using Typer,ran,,,3.13,typer==0.30.1
+036,analyze a social network graph,stopped,missing optional package,ModuleNotFoundError: No module named 'numpy',3.13,networkx==3.7
+037,"caching, counters and queues with Redis",stopped,test setup: no real Redis server,"redis.exceptions.ResponseError: unknown command 'evalsha', with args beginning with:",3.13,redis==8.2.1 fakeredis==2.42.0
+038,run database migrations with Alembic,ran,,,3.13,alembic==1.20.1 sqlalchemy==2.1.10
+039,count and encode tokens with a custom tokenizer,ran,,,3.13,tiktoken==0.14.0
+040,classification pipeline with preprocessing,ran,,,3.13,scikit-learn==1.10.0 pandas==3.1.2 numpy==2.5.5
+041,regression with model selection,ran,,,3.13,scikit-learn==1.10.0 numpy==2.5.5 joblib==1.6.0
+042,cluster data and reduce dimensions,ran,,,3.13,scikit-learn==1.10.0 numpy==2.5.5
+043,"merge, split, extract and encrypt PDFs",stopped,missing optional package,pypdf.errors.DependencyError: cryptography>=3.1 is required for AES algorithm,3.13,pypdf==7.4.2 reportlab==5.2.0
+044,ask Claude a question with tool use,stopped,package changed,"TypeError: Invalid `http_client` argument; `httpx.Client` is from the `httpx` package, but this SDK uses `httpx2`. Use `httpx2.Client` instead.",3.13,anthropic==2.25.0 httpx==0.29.0
+045,line and bar charts,ran,,,3.13,matplotlib==3.11.2 numpy==2.5.5
+046,heatmap and 3D surface plot,ran,,,3.13,matplotlib==3.11.2 numpy==2.5.5
+047,create a PDF and extract text and images,ran,,,3.13,pymupdf==2.3
+048,Excel file with charts and formulas,ran,,,3.13,xlsxwriter==3.3.7
+049,Flask REST API with blueprints and error handling,ran,,,3.13,flask==3.1.3
+050,"symbolic math, calculus and equation solving",ran,,,3.13,sympy==1.14.0
+051,build an ONNX model and run inference,ran,,,3.13,onnxruntime==1.32.0 onnx==1.24.0 numpy==2.5.5
+052,chatbot chain with memory using a fake model,ran,,,3.13,langchain==1.7.1 langchain-core==1.9.7
+053,split documents and search a vector store,stopped,mistake in the script,NameError: name 'np' is not defined,3.13,langchain==1.7.1 langchain-core==1.9.7 langchain-text-splitters==1.2.0
+054,prepare Docker container configuration objects,ran,,,3.13,docker==7.2.0
+055,OAuth2 and JWT/JOSE operations,ran,,,3.13,authlib==1.10.0 requests==2.34.2
+056,generate a Word document report,ran,,,3.13,python-docx==1.2.0
+057,create a PowerPoint presentation with a chart,ran,,,3.13,python-pptx==1.0.2
+058,structured JSON logging,ran,,,3.13,structlog==26.1.0
+059,convert Markdown to HTML,ran,,,3.13,markdown==3.11.5 pygments==2.21.1
+060,run a tiny GPT-2 model built from a config,ran,,,3.12,transformers==5.27.1 torch==None
+061,fine-tune a tiny classifier with Trainer,ran,,,3.12,transformers==5.27.1 torch==None accelerate==1.16.0
+062,generate SSH keys and parse SSH config,ran,,,3.13,paramiko==5.1.0
+063,watch a folder for file changes,ran,,,3.13,watchdog==7.1.1
+064,generate a PDF invoice,ran,,,3.13,reportlab==5.2.0
+065,call LLMs through LiteLLM with mock responses,ran,,,3.13,litellm==1.115.1
+066,"parse, transpile and optimize SQL",ran,,,3.13,sqlglot==30.41.0
+067,analytics queries with DuckDB,stopped,package changed,"AttributeError: Relations no longer have fetchone(): a relation keeps no result between calls, so every call runs it again. Use rel.limit(1).fetchall() instead. Did you mean: 'fetchall'?",3.13,duckdb==2.0.1 pandas==3.1.2
+068,send Slack messages with blocks (mocked),ran,,,3.13,slack-sdk==3.53.0
+069,logging with rotation and structured context,ran,,,3.13,loguru==0.8.0
+070,serialize and validate objects with schemas,ran,,,3.13,marshmallow==4.4.0
+071,build an MCP server with FastMCP,ran,,,3.13,fastmcp==4.2.11
+072,generate Kubernetes deployment manifests,ran,,,3.13,kubernetes==37.0.3 pyyaml==6.0.5
+073,geometry operations on polygons,ran,,,3.13,shapely==2.2.0
+074,generate fake test data,ran,,,3.13,faker==40.83.0
+075,property-based tests,ran,,,3.13,hypothesis==6.179.0
+076,CRUD and aggregation on MongoDB,ran,,,3.13,pymongo==4.20.3 mongomock==4.3.0
+077,speed up numeric loops with Numba,ran,,,3.13,numba==0.68.1 numpy==2.5.5
+078,data analysis with Polars,ran,,,3.13,polars==2.2.0
+079,interactive charts saved as HTML,ran,,,3.13,plotly==7.3.0 pandas==3.1.2 numpy==2.5.5
+080,train a small neural network on CPU,ran,,,3.12,torch==None
+081,statistical plots with seaborn,ran,,,3.13,seaborn==0.13.2 matplotlib==3.11.2 pandas==3.1.2 numpy==2.5.5
+082,train an XGBoost classifier with early stopping,stopped,missing optional package,AttributeError: 'dict' object has no attribute 'tail',3.13,xgboost==3.5.0 scikit-learn==1.10.0 numpy==2.5.5
+083,LightGBM regression,stopped,test setup: time limit,stopped after the time limit,3.13,lightgbm==4.7.0 scikit-learn==1.10.0 numpy==2.5.5
+084,train a Keras neural network,ran,,,3.13,tensorflow==2.22.1 numpy==2.5.5
+085,multi-backend Keras model with the functional API,ran,,,3.12,keras==3.16.0 torch==None numpy==2.5.5
+086,PyTorch Lightning training script,ran,,,3.12,lightning==2.6.6 torch==None
+087,image transforms and a CNN with torchvision,ran,,,3.12,torchvision==None torch==None pillow==13.0.0
+088,detect shapes in an image with OpenCV,ran,,,3.13,opencv-python-headless==5.1.0.95 numpy==2.5.5
+089,segment and measure objects in an image,ran,,,3.13,scikit-image==0.26.0 numpy==2.5.5
+090,basic text processing with NLTK,ran,,,3.13,nltk==3.10.4
+091,extract entities and match patterns with spaCy,ran,,,3.13,spacy==3.8.21
+092,train Word2Vec and LDA topic models,ran,,,3.13,gensim==4.4.0
+093,regression and ARIMA forecasting,ran,,,3.13,statsmodels==0.15.0 pandas==3.1.2 numpy==2.5.5
+094,forecast daily data with Prophet,ran,,,3.13,prophet==1.6.0 pandas==3.1.2 numpy==2.5.5
+095,hyperparameter tuning with Optuna,stopped,missing optional package,ImportError: Tried to import 'pandas' but failed. Please make sure that the package is installed correctly to use this feature. Actual error: No module named 'pandas'.,3.13,optuna==5.1.0 scikit-learn==1.10.0
+096,track experiments with MLflow,ran,,,3.13,mlflow==3.19.0 scikit-learn==1.10.0
+097,Streamlit dashboard,ran,,,3.13,streamlit==1.69.0 pandas==3.1.2 numpy==2.5.5
+098,interactive Dash dashboard,ran,,,3.13,dash==4.5.2 plotly==7.3.0 pandas==3.1.2
+099,Gradio web demo,ran,,,3.13,gradio==6.34.0
+100,Discord bot with commands,ran,,,3.13,discord.py==2.7.1
+101,Telegram bot with command handlers,ran,,,3.13,python-telegram-bot==22.8
+102,scrape quotes with a Scrapy spider,ran,,,3.13,scrapy==2.20.0
+103,automate a web page with Selenium,stopped,test setup: no browser,"selenium.common.exceptions.NoSuchDriverException: Message: Unable to obtain driver for chrome; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors/driver_location",3.13,selenium==4.55.0
+104,browser automation with Playwright,stopped,test setup: no browser,playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist (no browser in the test environment),3.13,playwright==1.66.1
+105,run jobs on a schedule,ran,,,3.13,schedule==1.2.2
+106,background job scheduler,ran,,,3.13,apscheduler==3.11.4
+107,Celery tasks with chaining,stopped,mistake in the script,celery.exceptions.Retry: Retry in 0s: ValueError('not yet'),3.13,celery==5.7.0
+108,edit and mix audio files,stopped,newer Python,ModuleNotFoundError: No module named 'pyaudioop',3.13,pydub==0.25.1
+109,analyze audio features,ran,,,3.13,librosa==1.1.0 numpy==2.5.5 soundfile==0.14.0
+110,create a video clip with effects,stopped,test setup: time limit,stopped after the time limit,3.13,moviepy==2.2.1 numpy==2.5.5
+111,interactive map with markers,ran,,,3.13,folium==1.0.0
+112,spatial analysis with GeoPandas,ran,,,3.13,geopandas==1.2.1 shapely==2.2.0 pyproj==3.8.0
+113,automate mouse and keyboard,not installed,could not be installed,"no wheel on PyPI for this platform, and we install wheels only",,
+114,generate QR codes,ran,,,3.13,qrcode==8.3.1 pillow==13.0.0
+115,single-file Django app,ran,,,3.13,django==6.1.4
+116,convert HTML to a styled PDF,ran,,,3.13,pypandoc_binary==1.17 weasyprint==70.0
+117,load test a local web server,ran,,,3.13,locust==2.48.0
+118,semantic search with sentence embeddings,ran,,,3.12,sentence-transformers==6.3.0 torch==None transformers==5.27.1
+119,nearest neighbor search with FAISS,ran,,,3.13,faiss-cpu==1.16.1 numpy==2.5.5
+120,store and query documents in a vector database,ran,,,3.13,chromadb==1.5.9

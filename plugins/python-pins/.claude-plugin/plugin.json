@@ -1,7 +1,7 @@
 {
   "name": "python-pins",
-  "version": "1.1.0",
-  "description": "Checks Python code for functions, classes and arguments that today's package releases have removed, and pinned requirements for versions that crash when installed today. Names the release that caused it and a fix that was run.",
+  "version": "1.2.0",
+  "description": "Checks Python code for functions, classes and arguments that today's package releases have removed, and pinned requirements for versions that crash when installed today. Names the release that caused it and a fix that was run, and lists what else the code needs installed.",
   "author": {
     "name": "Korea Toolkit",
     "url": "https://koreaapi.dev/py"
